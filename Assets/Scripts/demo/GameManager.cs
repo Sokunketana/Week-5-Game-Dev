@@ -29,6 +29,8 @@ public class GameManagerGuide : MonoBehaviour
 
     int cntYou = 0;
     int cntCom = 0;
+    public int winScore = 3;
+    bool gameOver = false;
 
 
     // STEP 2 - Find UI objects
@@ -89,6 +91,7 @@ public class GameManagerGuide : MonoBehaviour
     //   A button named "Paper" would crash: int.Parse("P") is not a number.
     public void OnButtonClick(GameObject buttonObject)
     {
+        if (gameOver) return;
         Debug.Log(buttonObject.name + " clicked.");
 
         int yourResult = int.Parse(buttonObject.name.Substring(0, 1));
@@ -145,8 +148,24 @@ public class GameManagerGuide : MonoBehaviour
         }
 
         SetResult(yourResult, comResult);
+        CheckGameover();
     }
 
+    void CheckGameover()
+    {
+        if (cntYou > winScore)
+        {
+            gameOver = true;
+            txtResult.text = "You won the match!";
+            // later: winPanel.SetActive(true);
+        }
+        else if (cntCom >= winScore)
+        {
+            gameOver = true;
+            txtResult.text = "Computer won the match!";
+            // later: losePanel.SetActive(true);
+        }
+    }
 
     // STEP 7 - Update the UI
     // TODO: Load both sprites, flip the computer image, and show both scores.
@@ -180,6 +199,8 @@ public class GameManagerGuide : MonoBehaviour
         Txt1.text = cntYou.ToString();
         Txt2.text = cntCom.ToString();
     }
+
+    
 
 
     // STEP 8 - Test
