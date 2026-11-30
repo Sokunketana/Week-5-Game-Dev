@@ -1,5 +1,5 @@
 # Rock – Paper – Scissors – Starter Project
-
+# Video Demo Assignement: https://drive.google.com/file/d/1HAiIN24oq7h9BtjSxH_C_mMwWXMsXCm9/view?usp=sharing
 Starter project for **Game Development – Building a Basic 2D Game** (CADT).
 
 Open this project and follow the slides to build the game. The project is set up for you; the scene, the UI and the game logic are your work.
